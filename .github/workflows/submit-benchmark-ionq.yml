@@ -1,10 +1,9 @@
 name: Submit IonQ Benchmark
 
 on:
-  schedule:
-    # First of every month at 10:30 UTC.
-    # Offset from collect-results.yml (which runs on the hour) to avoid simultaneous pushes.
-    - cron: "30 10 1 * *"
+  # Schedule removed 2026-12: the direct API returned HTTP 400 on every monthly
+  # attempt since May 2026, and IonQ Forte-1 is now benchmarked via Braket
+  # (submit-benchmark-ionq-braket.yml). Manual dispatch is kept for debugging.
   workflow_dispatch:
     inputs:
       dry_run:

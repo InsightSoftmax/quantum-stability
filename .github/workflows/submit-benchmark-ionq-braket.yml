@@ -2,9 +2,10 @@ name: Submit IonQ Braket Benchmark
 
 on:
   schedule:
-    # 15th of every month at 10:30 UTC.
-    # Offset from ionq_direct (1st of month) and collect-results (on the hour).
-    - cron: "30 10 15 * *"
+    # Daily from the 15th to the 21st at 10:30 UTC. Forte-1 is often OFFLINE at
+    # submission time, so we retry for a week; the guard step below skips the run
+    # once this month has a submission. Offset from collect-results (on the hour).
+    - cron: "30 10 15-21 * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -30,21 +31,43 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # One paid run per month: skip scheduled retries once a real (non-dry-run)
+      # submission exists for this month. Manual dispatch always runs.
+      - name: Skip if already submitted this month
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          month=$(date -u +%Y-%m)
+          done=false
+          for f in pending/ionq_braket/${month}-*.json; do
+            [ -e "$f" ] || continue
+            grep -q '"dry_run": true' "$f" || done=true
+          done
+          if grep "^${month}-" data/ionq_braket/results.csv 2>/dev/null | grep -qv dry_run; then
+            done=true
+          fi
+          echo "skip=${done}" >> "$GITHUB_OUTPUT"
+          echo "Month ${month}: already submitted = ${done}"
+
       - name: Configure AWS credentials (OIDC)
+        if: steps.guard.outputs.skip != 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1   # IonQ Forte-1 is in us-east-1
 
       - name: Install uv
+        if: steps.guard.outputs.skip != 'true'
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: uv sync
 
       - name: Submit jobs
+        if: steps.guard.outputs.skip != 'true'
         env:
           BRAKET_RESULTS_BUCKET_EAST: ${{ vars.BRAKET_RESULTS_BUCKET_EAST }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
@@ -52,7 +75,7 @@ jobs:
         run: uv run python scripts/submit_benchmark.py
 
       - name: Commit pending job files
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
