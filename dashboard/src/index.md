@@ -311,6 +311,16 @@ Inputs.table(sortedCostRows, {
 
 *AQT pricing converted at EUR/USD ≈ 1.09. IonQ Aria-1 figure is historical ($0.03/shot via Braket). Forte-1 (direct) cost based on observed billing; Forte-1 (Braket) at published Braket rates. IBM Pittsburgh and Marrakesh costs are averages based on observed QPU-second billing at $1.60/QPU-second.*
 
+### How to read these costs
+
+These figures are what *this benchmark* costs: ten very shallow two-qubit circuits at 100 shots each. They are not a price ranking, and they do not predict what a different workload would cost on the same hardware.
+
+Each provider, and each access route to the same provider, bills differently. Braket charges per task plus per shot, IBM charges per QPU-second, and IonQ's direct API applies a flat minimum charge per circuit. A workload made of many tiny circuits, like ours, lands very differently under each of these than a workload made of a few large ones.
+
+**IonQ in particular.** Our test is close to the worst case for a flat per-circuit charge. Each of our circuits is only one to six gates deep, yet each is billed the same minimum as a far larger job: our observed direct billing works out to about $26 per circuit. Someone running a single deep circuit with many shots pays that charge once for much more computation, and the economics look entirely different. The IonQ rows above should not be read as "IonQ is expensive"; they show that this workload shape is a poor fit for that billing model. We have shared this observation with IonQ.
+
+IonQ hardware is also available through other channels, including Microsoft Azure Quantum, where the billing model differs again from both the direct API and Braket. We do not run through Azure, so no Azure figure appears here, and the costs above should not be assumed to carry over to it.
+
 ---
 
 *Benchmarks run weekly. Each run samples 10 circuits from a family of 24 (6 circuit depths × 4 input states), 100 shots each.*
