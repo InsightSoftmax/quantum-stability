@@ -11,6 +11,8 @@ const data = await FileAttachment("data/ionq-forte-direct.json").json();
 
 Trapped-ion QPU accessed directly via the IonQ REST API. Historical data from May–June 2025. Runs are currently paused.
 
+*On cost: the per-run figure for this path reflects IonQ's flat per-circuit charge applied to ten very small circuits. It is not representative of larger workloads. See [how to read these costs](/#how-to-read-these-costs).*
+
 <div style="display: flex; gap: 2rem; margin: 1rem 0;">
   <div class="platform-card" style="flex: 1">
     <div class="metric">${(data.runs.reduce((s, d) => s + d.mean_success, 0) / data.runs.length * 100).toFixed(1)}%</div>
