@@ -112,7 +112,7 @@ class TestIBMSimulator:
     def test_submit_returns_pending_dict(self):
         from benchmarks import ibm_qiskit
         pending = ibm_qiskit.submit(n_circuits=N_CIRCUITS, shots=SHOTS, dry_run=True)
-        assert pending["platform"] == "ibm"
+        assert pending["platform"] == "ibm_brisbane"
         assert pending["backend"] == "StatevectorSimulator"
         assert pending["dry_run"] is True
         assert len(pending["jobs"]) == N_CIRCUITS

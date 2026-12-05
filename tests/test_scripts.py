@@ -124,7 +124,7 @@ def test_pending_file_placed_under_platform_directory(submitted):
         data = json.loads(f.read_text())
         # The directory name is the module name (e.g. rigetti_braket);
         # the platform key inside must match known platforms.
-        assert data["platform"] in ("rigetti", "aqt", "ionq", "ibm")
+        assert data["platform"] in ("rigetti", "aqt", "ibm_pittsburgh", "ibm_marrakesh")
 
 
 # ---------------------------------------------------------------------------
@@ -153,7 +153,7 @@ def test_collected_csv_matches_schema(submitted):
     expected_fields = {
         "run_date", "platform", "backend", "input_bits", "circuit_length",
         "shots", "counts_json", "success_probability", "job_id",
-        "job_start_time", "job_end_time", "sdk_version", "notes",
+        "job_start_time", "job_end_time", "qpu_execution_sec", "sdk_version", "notes",
     }
     for csv_path in (submitted / "data").glob("*/results.csv"):
         rows = list(csv.DictReader(csv_path.open()))

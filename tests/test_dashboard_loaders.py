@@ -108,12 +108,15 @@ def test_summary_is_list():
 def test_summary_has_all_platforms():
     data = run_loader("summary.json.py")
     platforms = {p["platform"] for p in data}
-    assert {"rigetti", "ionq", "aqt"} <= platforms
+    assert {
+        "rigetti_ankaa", "rigetti_cepheus", "ionq", "ionq_forte_direct", "ionq_forte_braket",
+        "aqt", "aqt_braket", "iqm_braket", "ibm_brisbane", "ibm_pittsburgh", "ibm_marrakesh",
+    } <= platforms
 
 
 def test_summary_rigetti_populated():
     data = run_loader("summary.json.py")
-    rigetti = next(p for p in data if p["platform"] == "rigetti")
+    rigetti = next(p for p in data if p["platform"] == "rigetti_cepheus")
     assert rigetti["n_runs"] > 0
     assert rigetti["latest_success"] is not None
     assert 0.0 <= rigetti["latest_success"] <= 1.0
@@ -129,8 +132,8 @@ def test_summary_sparkline_schema():
             assert 0.0 <= point["value"] <= 1.0
 
 
-def test_summary_aqt_no_data_yet():
-    """AQT has no real QPU runs yet — loader should return empty lists gracefully."""
+def test_summary_aqt_populated():
     data = run_loader("summary.json.py")
     aqt = next(p for p in data if p["platform"] == "aqt")
-    assert aqt["sparkline"] == []
+    assert aqt["n_runs"] > 0
+    assert len(aqt["sparkline"]) > 0
