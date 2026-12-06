@@ -11,6 +11,8 @@ const data = await FileAttachment("data/ionq-forte-braket.json").json();
 
 Trapped-ion QPU accessed via AWS Braket (us-east-1). Automated monthly runs on the 15th of each month. At $83/run this is significantly cheaper than the direct IonQ API path (~$259/run).
 
+*On cost: both figures are specific to this benchmark (ten very small circuits, 100 shots each) and say little about other workloads. See [how to read these costs](/#how-to-read-these-costs).*
+
 <div style="display: flex; gap: 2rem; margin: 1rem 0;">
   <div class="platform-card" style="flex: 1">
     <div class="metric">${data.runs.length > 0 ? (data.runs.at(-1)?.mean_success * 100).toFixed(1) + "%" : "—"}</div>
