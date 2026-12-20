@@ -8,3 +8,4 @@ incident_date,platform,type,error_message,notes
 2026-12-17,ionq_braket,platform_offline,An error occurred (DeviceOfflineException) when calling the CreateQuantumTask operation: Device is not available. Status = OFFLINE,
 2026-12-18,ionq_braket,platform_offline,An error occurred (DeviceOfflineException) when calling the CreateQuantumTask operation: Device is not available. Status = OFFLINE,
 2026-12-19,ionq_braket,platform_offline,An error occurred (DeviceOfflineException) when calling the CreateQuantumTask operation: Device is not available. Status = OFFLINE,
+2026-12-20,ionq_braket,platform_offline,An error occurred (DeviceOfflineException) when calling the CreateQuantumTask operation: Device is not available. Status = OFFLINE,
