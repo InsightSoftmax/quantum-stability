@@ -1,1 +1,2 @@
 incident_date,platform,type,error_message,notes
+2026-12-21,ibm_marrakesh,automation_error,'No backend matches the criteria. Learn more about available backends here https://quantum.cloud.ibm.com/docs/en/guides/qpu-information#view-your-resources',
