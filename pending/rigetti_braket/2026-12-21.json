@@ -1,0 +1,62 @@
+{
+  "run_date": "2026-12-21",
+  "platform": "rigetti",
+  "backend": "Cepheus-1-108Q",
+  "sdk_version": "1.114.0",
+  "shots": 100,
+  "submitted_at": "2026-12-21T11:30:47.405448+00:00",
+  "dry_run": false,
+  "use_simulator": false,
+  "jobs": [
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/98564d4d-1d83-48eb-b536-4fbd9ba40420",
+      "input_bits": "01",
+      "circuit_length": 1
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/f22f22e8-20fd-448c-9430-a1f4a1f63cdb",
+      "input_bits": "00",
+      "circuit_length": 2
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/3ca28006-e05c-4036-9eef-41d50d7ab2bc",
+      "input_bits": "10",
+      "circuit_length": 3
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/700f8349-b968-4943-9081-2b0a58960505",
+      "input_bits": "01",
+      "circuit_length": 4
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/977f216a-0114-47b6-8c48-3928868d3ab2",
+      "input_bits": "01",
+      "circuit_length": 5
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/80e0c3d0-274d-4200-958d-1a57696a4431",
+      "input_bits": "00",
+      "circuit_length": 6
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/ae613320-267e-4879-a938-ec325ffbff7c",
+      "input_bits": "00",
+      "circuit_length": 5
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/2e054f4f-21aa-4667-9f56-0e4938b00cde",
+      "input_bits": "01",
+      "circuit_length": 6
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/3340146b-c0cf-4101-8504-0352891906ed",
+      "input_bits": "01",
+      "circuit_length": 6
+    },
+    {
+      "job_id": "arn:aws:braket:us-west-1:835581428919:quantum-task/8ecc9bc2-eafa-4641-9035-35fff38cb835",
+      "input_bits": "10",
+      "circuit_length": 6
+    }
+  ]
+}
