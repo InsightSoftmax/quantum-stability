@@ -1,0 +1,61 @@
+{
+  "run_date": "2026-12-23",
+  "platform": "iqm_braket",
+  "backend": "Garnet",
+  "sdk_version": "1.114.0",
+  "shots": 100,
+  "submitted_at": "2026-12-23T10:31:25.013528+00:00",
+  "dry_run": false,
+  "jobs": [
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/4b8e9dd4-3809-4c49-afd1-b6d69f489fd0",
+      "input_bits": "10",
+      "circuit_length": 1
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/d711e261-cf9c-441f-9124-256b7c510b25",
+      "input_bits": "00",
+      "circuit_length": 2
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/c39ef8e0-3961-4123-8fe5-4c77a4fa45d1",
+      "input_bits": "10",
+      "circuit_length": 3
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/8e75cec0-3e17-4b7a-a07f-dceaa77419a0",
+      "input_bits": "11",
+      "circuit_length": 4
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/7a565f9a-0df4-4002-a94e-71e1e095efda",
+      "input_bits": "10",
+      "circuit_length": 5
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/8227334f-0968-47a4-9c7f-620608f189ec",
+      "input_bits": "11",
+      "circuit_length": 6
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/b062f46d-7278-44c4-af77-0b0325b46591",
+      "input_bits": "10",
+      "circuit_length": 4
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/66e98c29-6997-4dcc-83ea-8b3830b50381",
+      "input_bits": "01",
+      "circuit_length": 4
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/df82fa5c-af09-40e7-a014-976e345927b6",
+      "input_bits": "10",
+      "circuit_length": 2
+    },
+    {
+      "job_id": "arn:aws:braket:eu-north-1:835581428919:quantum-task/372ef797-fe05-40c4-90ae-4d2b20bbaba5",
+      "input_bits": "01",
+      "circuit_length": 2
+    }
+  ]
+}
